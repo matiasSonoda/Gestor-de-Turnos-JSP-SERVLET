@@ -54,19 +54,19 @@
                                             <td><%=usu.getRol()%></td>
                                             
                                             <td style="display: flex; width: 230px;">
-                                                <form name="delete" action="${pageContext.request.contextPath}/SvUsers" method="DELETE">
-                                                    <input type="hidden" name="_method" value="DELETE">
+                                                <form name="delete" action="${pageContext.request.contextPath}/SvUsers" method="POST">
+                                                    <input type="hidden" name="httpMethodOverride" value="DELETE">
                                                     <button type="submit" class="btn btn-primary btn-user btn-block" style="background-color:red; margin-right: 5px">
                                                         <i class="fas fa-trash-alt"></i> Eliminar
                                                     </button>
                                                     <input type="hidden" name="id-user" value="<%=usu.getId()%>">
                                                 </form>
                                                 <form name="update" action="${pageContext.request.contextPath}/SvUsers" method="GET">
+                                                    <input type="hidden" name="action" value="get-user">
+                                                    <input type="hidden" name="id-user" value="<%=usu.getId()%>">
                                                     <button type="submit" class="btn btn-primary btn-user btn-block"; style="margin-left: 5px;">
                                                         <i class="fas fa-pencil-alt"></i> Editar
                                                     </button>
-                                                    <input type="hidden" name="action" value="get-user">
-                                                    <input type="hidden" name="id-user" value="<%=usu.getId()%>">
                                                 </form>
                                             </td>
                                         </tr>

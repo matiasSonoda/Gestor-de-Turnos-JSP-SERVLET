@@ -13,7 +13,8 @@
                         <div class="row justify-content-center">
                             <div class="col-md-6 col-lg-5">
                                 <p>HOLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</p>
-                                <form action="${pageContext.request.contextPath}/SvUsers"  method="PUT" class="user">
+                                <form action="${pageContext.request.contextPath}/SvUsers"  method=POST class="user">
+                                    <input type="hidden" name="httpMethodOverride" value="PUT">
                                     <div class="form-group row">
                                         <div class="col-sm-12 mb-3">
                                             <input type="text" class="form-control form-control-user" id="username" name="username"

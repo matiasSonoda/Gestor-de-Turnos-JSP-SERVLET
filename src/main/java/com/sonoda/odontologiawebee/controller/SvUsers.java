@@ -29,6 +29,7 @@ public class SvUsers extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
         if("get-users".equals(action) || action == null || action.isEmpty() || action.isBlank()){
+            System.out.println("¡¡¡¡¡¡¡¡¡¡ACABO DE ENTRAR EN GET-USERS!!!!!!!!!!!!!!!!!");
             List<User> userList = new ArrayList<>();
             userList.addAll(service.getUsers());
             //HttpSession session = request.getSession();
@@ -44,6 +45,7 @@ public class SvUsers extends HttpServlet {
             request.getRequestDispatcher("/verUsuarios.jsp").forward(request, response);
         }
         else if("get-user".equals(action)){
+            System.out.println("¡¡¡¡¡¡¡¡¡¡ACABO DE ENTRAR EL GET-USER!!!!!!!!!!!!!!!!!");
             Long id = Long.valueOf(request.getParameter("id-user"));        
             User user = service.getUser(id);
             request.setAttribute("user", user);
@@ -78,6 +80,8 @@ public class SvUsers extends HttpServlet {
             errorList.addAll(result);
             request.setAttribute("errorList", errorList);
             request.getRequestDispatcher("AltaUsuario.jsp").forward(request, response);
+        }else{
+            response.sendRedirect("SvUsers?action=get-users");
         }
     }
     
@@ -104,25 +108,30 @@ public class SvUsers extends HttpServlet {
             System.out.println(" ¡¡¡¡¡¡¡¡¡ ESTOY DENTRO DEL IF DEL DOPUT !!!!!!!!!");
             request.setAttribute("errorList", errorList);
             request.getRequestDispatcher("/editUsuario.jsp").forward(request, response);
-        }
-        System.out.println("¡¡¡¡¡¡¡¡¡¡¡¡¡PASE EL IF DEL DOPUT!!!!!!!!!!!!!!");
-        request.setAttribute("ok", "Se actualizo correctamente el usuario");
-        request.getRequestDispatcher("/editUsuario.jsp").forward(request, response);
+        }else{
+            System.out.println("¡¡¡¡¡¡¡¡¡¡¡¡¡PASE EL IF DEL DOPUT!!!!!!!!!!!!!!");
+            response.sendRedirect("SvUsers?action=get-users");
+        }        
     }
     
     @Override
     protected void doDelete(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
         Long id = Long.valueOf(request.getParameter("id-user"));
-        service.deleteUser(id);     
+        service.deleteUser(id);
+        response.sendRedirect("SvUsers?action=get-users");
     }
     
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String method = req.getParameter("_method");
-        if("DELETE".equals(method)){
-            doDelete(req,resp);
-        }else{
+        String httpMethodOverride = req.getParameter("httpMethodOverride");
+        if("DELETE".equals(httpMethodOverride)){
+            this.doDelete(req,resp);
+        }
+        else if("PUT".equals(httpMethodOverride)){
+            this.doPut(req, resp);
+        }
+        else{
             super.service(req, resp);
         }
     }
