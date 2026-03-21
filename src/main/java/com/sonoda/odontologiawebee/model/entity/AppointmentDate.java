@@ -28,11 +28,11 @@ public class AppointmentDate implements Serializable {
     private String patientCondition;
 
     @ManyToOne
-    @JoinColumn(name="appointments")
+    @JoinColumn(name="appointments", referencedColumnName="id")
     private Dentist dentist;
 
     @ManyToOne
-    @JoinColumn(name="appointments")
+    @JoinColumn(name="appointments", referencedColumnName="id")
     private Patient patient;
     
     public AppointmentDate() {

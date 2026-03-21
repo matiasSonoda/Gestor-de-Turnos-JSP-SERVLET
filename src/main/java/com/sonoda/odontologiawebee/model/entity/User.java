@@ -6,7 +6,9 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.validation.constraints.Email;
 
@@ -31,16 +33,25 @@ public class User implements Serializable {
     private String email;
     private String salt;
     private String rol;
+    
+    @OneToOne(mappedBy="user")
+    private Dentist dentist;
 
+    @OneToOne(mappedBy="user")
+    private Secretary secretary;
+    
     public User() {
     }
 
-    public User(String username, String password, String email, String salt, String rol) {
+    public User(Long id, String username, String password, String email, String salt, String rol, Dentist dentist, Secretary secretary) {
+        this.id = id;
         this.username = username;
         this.password = password;
         this.email = email;
         this.salt = salt;
         this.rol = rol;
+        this.dentist = dentist;
+        this.secretary = secretary;
     }
 
     public Long getId() {
@@ -90,4 +101,24 @@ public class User implements Serializable {
     public void setRol(String rol) {
         this.rol = rol;
     }
+
+    public Dentist getDentist() {
+        return dentist;
+    }
+
+    public void setDentist(Dentist dentist) {
+        this.dentist = dentist;
+    }
+
+    public Secretary getSecretary() {
+        return secretary;
+    }
+
+    public void setSecretary(Secretary secretary) {
+        this.secretary = secretary;
+    }
+    
+    
+    
+    
 }

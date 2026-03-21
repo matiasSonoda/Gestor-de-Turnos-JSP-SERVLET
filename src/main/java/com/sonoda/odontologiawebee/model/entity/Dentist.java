@@ -5,13 +5,16 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 
 @Entity
 public class Dentist extends Person implements Serializable{
     
     private String specialty;
-    @OneToMany(mappedBy="odonto")
+    @OneToOne()
+    @JoinColumn(name="user_id", referencedColumnName = "id")
     private User user;
     
     @OneToMany(mappedBy="dentist")
