@@ -21,6 +21,7 @@ Optimiza la asignación de turnos y evita el ingreso de datos inválidos mediant
 - Maven  
 - MySQL  
 - JPA (EclipseLink)
+- Bootstrap
 
 ## ✨ Características principales
 - Gestión de usuarios y turnos.
