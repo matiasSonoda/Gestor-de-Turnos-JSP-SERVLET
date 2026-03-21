@@ -1,7 +1,7 @@
 package com.sonoda.odontologiawebee;
 
 import com.sonoda.odontologiawebee.Horario;
-import com.sonoda.odontologiawebee.Turno;
+import com.sonoda.odontologiawebee.model.entity.Turno;
 import com.sonoda.odontologiawebee.model.entity.User;
 import javax.annotation.Generated;
 import javax.persistence.metamodel.ListAttribute;

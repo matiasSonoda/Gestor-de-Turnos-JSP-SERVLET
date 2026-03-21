@@ -1,4 +1,4 @@
-package com.sonoda.odontologiawebee;
+package com.sonoda.odontologiawebee.model.entity;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -13,7 +13,7 @@ import javax.persistence.TemporalType;
 
 @Entity
 @Inheritance(strategy=InheritanceType.TABLE_PER_CLASS)
-public class Persona implements Serializable {
+public abstract class Person implements Serializable {
     
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
@@ -24,16 +24,19 @@ public class Persona implements Serializable {
     private String telefono;
     private String direccion;
     @Temporal(TemporalType.DATE)
-    private Date fecha_nac;
+    private Date fechaNacimiento;
 
-    public Persona(Long id, String dni, String nombre, String apellido, String telefono, String direccion, Date fecha_nac) {
+    public Person() {
+    }
+    
+    public Person(Long id, String dni, String nombre, String apellido, String telefono, String direccion, Date fechaNacimiento) {
         this.id = id;
         this.dni = dni;
         this.nombre = nombre;
         this.apellido = apellido;
         this.telefono = telefono;
         this.direccion = direccion;
-        this.fecha_nac = fecha_nac;
+        this.fechaNacimiento = fechaNacimiento;
     }
 
     public Long getId() {
@@ -42,9 +45,6 @@ public class Persona implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Persona() {
     }
 
     public String getDni() {
@@ -88,11 +88,11 @@ public class Persona implements Serializable {
     }
 
     public Date getFecha_nac() {
-        return fecha_nac;
+        return fechaNacimiento;
     }
 
-    public void setFecha_nac(Date fecha_nac) {
-        this.fecha_nac = fecha_nac;
+    public void setFecha_nac(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
     }
     
 }

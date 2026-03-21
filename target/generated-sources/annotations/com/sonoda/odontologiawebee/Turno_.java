@@ -1,7 +1,8 @@
 package com.sonoda.odontologiawebee;
 
-import com.sonoda.odontologiawebee.Odontologo;
-import com.sonoda.odontologiawebee.Paciente;
+import com.sonoda.odontologiawebee.model.entity.Turno;
+import com.sonoda.odontologiawebee.Dentist;
+import com.sonoda.odontologiawebee.Patient;
 import java.util.Date;
 import javax.annotation.Generated;
 import javax.persistence.metamodel.SingularAttribute;
@@ -12,9 +13,9 @@ import javax.persistence.metamodel.StaticMetamodel;
 public class Turno_ { 
 
     public static volatile SingularAttribute<Turno, String> afeccion;
-    public static volatile SingularAttribute<Turno, Odontologo> odonto;
+    public static volatile SingularAttribute<Turno, Dentist> odonto;
     public static volatile SingularAttribute<Turno, String> hora_turno;
-    public static volatile SingularAttribute<Turno, Paciente> paciente;
+    public static volatile SingularAttribute<Turno, Patient> paciente;
     public static volatile SingularAttribute<Turno, Date> fecha_turno;
     public static volatile SingularAttribute<Turno, Long> id_turno;
 

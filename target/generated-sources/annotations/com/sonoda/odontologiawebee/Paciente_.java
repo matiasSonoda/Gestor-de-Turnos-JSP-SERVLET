@@ -1,7 +1,7 @@
 package com.sonoda.odontologiawebee;
 
 import com.sonoda.odontologiawebee.Responsable;
-import com.sonoda.odontologiawebee.Turno;
+import com.sonoda.odontologiawebee.model.entity.AppointmentDate;
 import javax.annotation.Generated;
 import javax.persistence.metamodel.ListAttribute;
 import javax.persistence.metamodel.SingularAttribute;
@@ -14,6 +14,6 @@ public class Paciente_ extends Persona_ {
     public static volatile SingularAttribute<Paciente, Boolean> tiene_OS;
     public static volatile SingularAttribute<Paciente, String> tipo_Sangre;
     public static volatile SingularAttribute<Paciente, Responsable> un_responsable;
-    public static volatile ListAttribute<Paciente, Turno> listTurno;
+    public static volatile ListAttribute<Paciente, AppointmentDate> listTurno;
 
 }

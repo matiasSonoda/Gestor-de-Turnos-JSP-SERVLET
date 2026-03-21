@@ -3,13 +3,13 @@
   <persistence-unit name="OdontologiaWebEE_PU" transaction-type="RESOURCE_LOCAL">
     <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
     <class>com.sonoda.odontologiawebee.Horario</class>
-    <class>com.sonoda.odontologiawebee.Odontologo</class>
-    <class>com.sonoda.odontologiawebee.Paciente</class>
-    <class>com.sonoda.odontologiawebee.Persona</class>
     <class>com.sonoda.odontologiawebee.Responsable</class>
-    <class>com.sonoda.odontologiawebee.Secretario</class>
-    <class>com.sonoda.odontologiawebee.Turno</class>
     <class>com.sonoda.odontologiawebee.model.entity.User</class>
+    <class>com.sonoda.odontologiawebee.model.entity.AppointmentDate</class>
+    <class>com.sonoda.odontologiawebee.model.entity.Secretary</class>
+    <class>com.sonoda.odontologiawebee.model.entity.Person</class>
+    <class>com.sonoda.odontologiawebee.model.entity.Patient</class>
+    <class>com.sonoda.odontologiawebee.model.entity.Dentist</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/clinica_odonto?serverTimezone=UTC"/>
