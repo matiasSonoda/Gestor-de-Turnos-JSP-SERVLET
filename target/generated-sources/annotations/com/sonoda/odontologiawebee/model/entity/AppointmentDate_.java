@@ -2,20 +2,21 @@ package com.sonoda.odontologiawebee.model.entity;
 
 import com.sonoda.odontologiawebee.model.entity.Dentist;
 import com.sonoda.odontologiawebee.model.entity.Patient;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javax.annotation.Generated;
 import javax.persistence.metamodel.SingularAttribute;
 import javax.persistence.metamodel.StaticMetamodel;
 
-@Generated(value="EclipseLink-2.7.10.v20211216-rNA", date="2026-03-20T21:45:20")
+@Generated(value="EclipseLink-2.7.10.v20211216-rNA", date="2026-03-31T14:50:49")
 @StaticMetamodel(AppointmentDate.class)
 public class AppointmentDate_ { 
 
-    public static volatile SingularAttribute<AppointmentDate, Date> date;
+    public static volatile SingularAttribute<AppointmentDate, LocalDate> date;
     public static volatile SingularAttribute<AppointmentDate, Patient> patient;
     public static volatile SingularAttribute<AppointmentDate, String> patientCondition;
     public static volatile SingularAttribute<AppointmentDate, Long> id;
-    public static volatile SingularAttribute<AppointmentDate, String> time;
+    public static volatile SingularAttribute<AppointmentDate, LocalTime> time;
     public static volatile SingularAttribute<AppointmentDate, Dentist> dentist;
 
 }
