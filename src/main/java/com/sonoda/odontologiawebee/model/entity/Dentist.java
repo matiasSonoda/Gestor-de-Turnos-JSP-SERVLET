@@ -2,6 +2,7 @@ package com.sonoda.odontologiawebee.model.entity;
 
 import com.sonoda.odontologiawebee.model.entity.User;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Entity;
@@ -13,8 +14,7 @@ import javax.persistence.OneToOne;
 public class Dentist extends Person implements Serializable{
     
     private String specialty;
-    @OneToOne()
-    @JoinColumn(name="user_id", referencedColumnName = "id")
+    @OneToOne(mappedBy="dentist")
     private User user;
     
     @OneToMany(mappedBy="dentist")
@@ -24,7 +24,7 @@ public class Dentist extends Person implements Serializable{
         super();
     }   
 
-    public Dentist(String specialty, User user, List<AppointmentDate> appointments, Long id, String dni, String nombre, String apellido, String telefono, String direccion, Date fechaNacimiento) {
+    public Dentist(String specialty, User user, List<AppointmentDate> appointments, Long id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento) {
         super(id, dni, nombre, apellido, telefono, direccion, fechaNacimiento);
         this.specialty = specialty;
         this.user = user;

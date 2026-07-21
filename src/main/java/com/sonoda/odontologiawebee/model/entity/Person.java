@@ -1,6 +1,7 @@
 package com.sonoda.odontologiawebee.model.entity;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -24,12 +25,12 @@ public abstract class Person implements Serializable {
     private String telefono;
     private String direccion;
     @Temporal(TemporalType.DATE)
-    private Date fechaNacimiento;
+    private LocalDate fechaNacimiento;
 
     public Person() {
     }
     
-    public Person(Long id, String dni, String nombre, String apellido, String telefono, String direccion, Date fechaNacimiento) {
+    public Person(Long id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento) {
         this.id = id;
         this.dni = dni;
         this.nombre = nombre;
@@ -87,11 +88,11 @@ public abstract class Person implements Serializable {
         this.direccion = direccion;
     }
 
-    public Date getFecha_nac() {
+    public LocalDate getFechaNacimiento() {
         return fechaNacimiento;
     }
 
-    public void setFecha_nac(Date fechaNacimiento) {
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
     }
     

@@ -26,7 +26,6 @@ C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odont
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\model\dao\PatientJpaDAO.java
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\util\UsernameHasher.java
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\controller\SvPatient.java
-C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\model\dao\UserJpaController.java
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\model\dao\exceptions\PreexistingEntityException.java
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\util\EmailHasher.java
 C:\Users\Brisa\Desktop\Proyectos\odontologiaWebEE\src\main\java\com\sonoda\odontologiawebee\persistence\exceptions\NonexistentEntityException.java

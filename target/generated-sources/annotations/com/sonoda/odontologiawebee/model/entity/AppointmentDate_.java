@@ -8,7 +8,7 @@ import javax.annotation.Generated;
 import javax.persistence.metamodel.SingularAttribute;
 import javax.persistence.metamodel.StaticMetamodel;
 
-@Generated(value="EclipseLink-2.7.10.v20211216-rNA", date="2026-03-31T14:50:49")
+@Generated(value="EclipseLink-2.7.10.v20211216-rNA", date="2026-07-18T22:38:10")
 @StaticMetamodel(AppointmentDate.class)
 public class AppointmentDate_ { 
 

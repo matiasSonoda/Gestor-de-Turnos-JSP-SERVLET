@@ -2,6 +2,7 @@ package com.sonoda.odontologiawebee.model.entity;
 
 import com.sonoda.odontologiawebee.model.entity.AppointmentDate;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Entity;
@@ -20,7 +21,7 @@ public class Patient extends Person implements Serializable{
         super();
     }
 
-    public Patient(boolean hasMedicalCoverage, String bloodType, List<AppointmentDate> appointments, Long id, String dni, String nombre, String apellido, String telefono, String direccion, Date fechaNacimiento) {
+    public Patient(boolean hasMedicalCoverage, String bloodType, List<AppointmentDate> appointments, Long id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fechaNacimiento) {
         super(id, dni, nombre, apellido, telefono, direccion, fechaNacimiento);
         this.hasMedicalCoverage = hasMedicalCoverage;
         this.bloodType = bloodType;

@@ -29,7 +29,6 @@ public class SvUsers extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
         if("get-users".equals(action) || action == null || action.isEmpty() || action.isBlank()){
-            System.out.println("¡¡¡¡¡¡¡¡¡¡ACABO DE ENTRAR EN GET-USERS!!!!!!!!!!!!!!!!!");
             List<User> userList = new ArrayList<>();
             userList.addAll(service.getUsers());
             //HttpSession session = request.getSession();
@@ -45,7 +44,6 @@ public class SvUsers extends HttpServlet {
             request.getRequestDispatcher("/verUsuarios.jsp").forward(request, response);
         }
         else if("get-user".equals(action)){
-            System.out.println("¡¡¡¡¡¡¡¡¡¡ACABO DE ENTRAR EL GET-USER!!!!!!!!!!!!!!!!!");
             Long id = Long.valueOf(request.getParameter("id-user"));        
             User user = service.getUser(id);
             request.setAttribute("user", user);
@@ -88,7 +86,6 @@ public class SvUsers extends HttpServlet {
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
-        System.out.println("¡¡¡¡¡¡¡¡¡¡ACABO DE ENTRAR EL DOPUT!!!!!!!!!!!!!!!!!");
         Long id = Long.parseLong(request.getParameter("id"));
         String username = request.getParameter("username");
         String email = request.getParameter("email");
@@ -105,11 +102,9 @@ public class SvUsers extends HttpServlet {
         dto.setRol(rol);
         List<String> errorList = service.updateUser(dto);
         if (!errorList.isEmpty()){
-            System.out.println(" ¡¡¡¡¡¡¡¡¡ ESTOY DENTRO DEL IF DEL DOPUT !!!!!!!!!");
             request.setAttribute("errorList", errorList);
             request.getRequestDispatcher("/editUsuario.jsp").forward(request, response);
         }else{
-            System.out.println("¡¡¡¡¡¡¡¡¡¡¡¡¡PASE EL IF DEL DOPUT!!!!!!!!!!!!!!");
             response.sendRedirect("SvUsers?action=get-users");
         }        
     }

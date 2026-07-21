@@ -16,6 +16,20 @@
     </properties>
     
     <dependencies>
+        <!-- 1. El motor de EclipseLink que implementa JPA 2.2 de forma nativa -->
+        <dependency>
+            <groupId>org.eclipse.persistence</groupId>
+            <artifactId>org.eclipse.persistence.jpa</artifactId>
+            <version>2.7.12</version>
+        </dependency>
+
+        <!-- 2. La API de JPA 2.2 que contiene la clase EntityManager -->
+        <dependency>
+            <groupId>javax.persistence</groupId>
+            <artifactId>javax.persistence-api</artifactId>
+            <version>2.2</version>
+            <scope>provided</scope>
+        </dependency>
         <dependency>
             <groupId>javax.servlet</groupId>
             <artifactId>jstl</artifactId>

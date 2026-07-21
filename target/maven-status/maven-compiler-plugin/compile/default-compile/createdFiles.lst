@@ -22,7 +22,6 @@ com\sonoda\odontologiawebee\filters\EditUserFilter.class
 com\sonoda\odontologiawebee\controller\SvAppointmentDate.class
 com\sonoda\odontologiawebee\listener\StartupListener.class
 com\sonoda\odontologiawebee\model\entity\Patient.class
-com\sonoda\odontologiawebee\model\dao\UserJpaController.class
 com\sonoda\odontologiawebee\dto\UserDTO.class
 com\sonoda\odontologiawebee\model\dao\DentistJpaDAO.class
 com\sonoda\odontologiawebee\util\ProveedorPepper.class

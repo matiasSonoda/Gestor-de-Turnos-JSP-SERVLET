@@ -13,7 +13,7 @@ import javax.persistence.Table;
 import javax.validation.constraints.Email;
 
 @Entity
-@Table(name="user")
+@Table(name="users")
 @NamedQuery(
     name="User.findByUsername",
         query="SELECT u FROM User u WHERE u.username = :username")
@@ -24,26 +24,27 @@ public class User implements Serializable {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
-    @Column(name="username", unique=true, nullable=false)
+    @Column(name="username", unique=true, nullable=false, length=100)
     private String username;
     @Column(name="password")
     private String password;
-    @Email
-    @Column(name="email", unique=true, nullable=false)
+
+    @Column(name="email", unique=true, nullable=false, length=150)
     private String email;
+    
     private String salt;
+    
     private String rol;
     
-    @OneToOne(mappedBy="user")
+    @OneToOne
+    @JoinColumn(name="dentist_id", referencedColumnName = "id")
     private Dentist dentist;
 
-    @OneToOne(mappedBy="user")
-    private Secretary secretary;
     
     public User() {
     }
 
-    public User(Long id, String username, String password, String email, String salt, String rol, Dentist dentist, Secretary secretary) {
+    public User(Long id, String username, String password, String email, String salt, String rol, Dentist dentist) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -51,7 +52,6 @@ public class User implements Serializable {
         this.salt = salt;
         this.rol = rol;
         this.dentist = dentist;
-        this.secretary = secretary;
     }
 
     public Long getId() {
@@ -108,17 +108,5 @@ public class User implements Serializable {
 
     public void setDentist(Dentist dentist) {
         this.dentist = dentist;
-    }
-
-    public Secretary getSecretary() {
-        return secretary;
-    }
-
-    public void setSecretary(Secretary secretary) {
-        this.secretary = secretary;
-    }
-    
-    
-    
-    
+    }       
 }

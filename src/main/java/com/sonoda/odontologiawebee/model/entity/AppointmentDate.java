@@ -10,14 +10,12 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 
 @Entity
 @Table(name="appointment_date")
 @NamedQuery(
         name="AppointmentDate.findByIdPatient",
-        query="SELECT p FROM AppointmentDate p WHERE a.patient = :idPatient")
+        query="SELECT p FROM AppointmentDate p WHERE p.patient = :idPatient")
 @NamedQuery(
         name="AppointmentDate.findByIdDentist",
         query="SELECT d FROM AppointmentDate d WHERE d.dentist = :idDentist"
@@ -27,17 +25,17 @@ public class AppointmentDate implements Serializable {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
-    @Temporal(TemporalType.DATE)
+
     private LocalDate date;
     private LocalTime time;
     private String patientCondition;
 
     @ManyToOne
-    @JoinColumn(name="appointments", referencedColumnName="id")
+    @JoinColumn(name="dentist_id", referencedColumnName="id")
     private Dentist dentist;
 
     @ManyToOne
-    @JoinColumn(name="appointments", referencedColumnName="id")
+    @JoinColumn(name="patient_id", referencedColumnName="id")
     private Patient patient;
     
     public AppointmentDate() {
